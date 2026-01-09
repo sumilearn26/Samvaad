@@ -73,38 +73,60 @@ Return only valid JSON."""
             "clarification_question": "Could you please share specific dates and times when you're available?"
         }
 
-def generate_candidate_message(context: str, message_type: str) -> str:
+def generate_candidate_message(context: str, message_type: str, candidate_name: str = "") -> str:
+    # Extract candidate name from context if not provided
+    if not candidate_name and "Candidate " in context:
+        parts = context.split("Candidate ")
+        if len(parts) > 1:
+            candidate_name = parts[1].split(" for ")[0].split(",")[0].strip()
+    
+    name_instruction = f"Use the candidate's first name '{candidate_name.split()[0]}' directly." if candidate_name else "Use a friendly greeting without placeholder names."
+    
     prompts = {
         "shortlisted": f"""Generate a friendly, professional WhatsApp message informing a candidate they've been shortlisted.
 Context: {context}
+{name_instruction}
+IMPORTANT: Do NOT use placeholders like [Candidate's Name] or [Your Name]. Write the actual message directly.
 Keep it concise (2-3 sentences), warm, and include a brief next step. Use appropriate emoji sparingly.""",
         
         "availability_request": f"""Generate a friendly WhatsApp message asking a candidate for their availability.
 Context: {context}
+{name_instruction}
+IMPORTANT: Do NOT use placeholders like [Candidate's Name] or [Your Name]. Write the actual message directly.
 Ask for 2-3 time windows, keep it conversational and brief.""",
         
         "confirm_availability": f"""Generate a WhatsApp message confirming the availability slots we extracted.
 Context: {context}
+{name_instruction}
+IMPORTANT: Do NOT use placeholders. Write the actual message directly.
 List the slots clearly and ask for confirmation with YES/NO.""",
         
         "scheduling_update": f"""Generate a brief WhatsApp message letting the candidate know we're working on their schedule.
 Context: {context}
+{name_instruction}
+IMPORTANT: Do NOT use placeholders. Write the actual message directly.
 Keep it reassuring and brief.""",
         
         "options_ready": f"""Generate a WhatsApp message presenting schedule options to a candidate.
 Context: {context}
+{name_instruction}
+IMPORTANT: Do NOT use placeholders. Write the actual message directly.
 Format options clearly with letters (A, B, C) and ask them to reply with their choice.""",
         
         "confirmed": f"""Generate a congratulatory WhatsApp message confirming the interview schedule.
 Context: {context}
+{name_instruction}
+IMPORTANT: Do NOT use placeholders. Write the actual message directly.
 Include key details and express enthusiasm.""",
         
         "next_round": f"""Generate a WhatsApp message informing the candidate they're moving to the next round.
 Context: {context}
+{name_instruction}
+IMPORTANT: Do NOT use placeholders. Write the actual message directly.
 Be congratulatory but professional.""",
     }
     
-    prompt = prompts.get(message_type, f"Generate a professional WhatsApp message. Context: {context}")
+    prompt = prompts.get(message_type, f"Generate a professional WhatsApp message. Context: {context}. {name_instruction}")
     
     try:
         response = client.chat.completions.create(
@@ -114,7 +136,19 @@ Be congratulatory but professional.""",
             max_tokens=300
         )
         content = response.choices[0].message.content or ""
-        return content.strip()
+        result = content.strip()
+        
+        # Post-process to replace any remaining placeholders
+        if candidate_name:
+            first_name = candidate_name.split()[0]
+            result = result.replace("[Candidate's Name]", first_name)
+            result = result.replace("[Candidate Name]", first_name)
+            result = result.replace("[Name]", first_name)
+        result = result.replace("[Your Name]", "The Recruiting Team")
+        result = result.replace("[Recruiter Name]", "The Recruiting Team")
+        result = result.replace("[Company Name]", "our team")
+        
+        return result
     except Exception as e:
         print(f"Message generation error: {e}")
         return get_fallback_message(message_type, context)
