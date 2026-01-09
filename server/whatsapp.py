@@ -100,12 +100,18 @@ async def process_message_for_state(candidate: Candidate, message: str) -> str:
             storage.update_candidate(candidate)
             
             options = scheduler.generate_schedule_options(candidate)
-            candidate.schedule_options = options
-            candidate.conversation_state = "awaiting_selection"
-            candidate.status = CandidateStatus.OPTIONS_SENT
-            storage.update_candidate(candidate)
             
-            return scheduler.format_schedule_options_message(options)
+            if options:
+                candidate.schedule_options = options
+                candidate.conversation_state = "awaiting_selection"
+                candidate.status = CandidateStatus.OPTIONS_SENT
+                storage.update_candidate(candidate)
+                return scheduler.format_schedule_options_message(options)
+            else:
+                candidate.conversation_state = "awaiting_availability"
+                candidate.status = CandidateStatus.AWAITING_AVAILABILITY
+                storage.update_candidate(candidate)
+                return "We couldn't find available interview slots for those times. Our interviewers are available on weekdays (Monday-Friday). Could you share some weekday availability instead?"
         else:
             candidate.conversation_state = "awaiting_availability"
             storage.update_candidate(candidate)
