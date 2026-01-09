@@ -15,6 +15,14 @@ def init_mock_data():
     
     base_date = datetime.now().replace(hour=9, minute=0, second=0, microsecond=0)
     
+    # Create interviewer availability for the next 14 days to handle various candidate availability windows
+    interviewer_slots = []
+    for day_offset in range(1, 15):
+        day = base_date + timedelta(days=day_offset)
+        # Skip weekends for more realistic scheduling
+        if day.weekday() < 5:  # Monday = 0, Friday = 4
+            interviewer_slots.append((day_offset, 0, 8))  # 9am to 5pm
+    
     interviewers = {
         "int_001": Interviewer(
             id="int_001",
@@ -22,9 +30,8 @@ def init_mock_data():
             role="Senior Recruiter",
             rounds=[InterviewRound.RECRUITER_SCREEN],
             calendar=[
-                TimeSlot(start=base_date + timedelta(days=1, hours=0), end=base_date + timedelta(days=1, hours=8)),
-                TimeSlot(start=base_date + timedelta(days=2, hours=0), end=base_date + timedelta(days=2, hours=8)),
-                TimeSlot(start=base_date + timedelta(days=3, hours=2), end=base_date + timedelta(days=3, hours=6)),
+                TimeSlot(start=base_date + timedelta(days=d, hours=s), end=base_date + timedelta(days=d, hours=e))
+                for d, s, e in interviewer_slots
             ]
         ),
         "int_002": Interviewer(
@@ -33,9 +40,8 @@ def init_mock_data():
             role="Engineering Manager",
             rounds=[InterviewRound.TECHNICAL],
             calendar=[
-                TimeSlot(start=base_date + timedelta(days=1, hours=2), end=base_date + timedelta(days=1, hours=6)),
-                TimeSlot(start=base_date + timedelta(days=2, hours=3), end=base_date + timedelta(days=2, hours=7)),
-                TimeSlot(start=base_date + timedelta(days=4, hours=0), end=base_date + timedelta(days=4, hours=8)),
+                TimeSlot(start=base_date + timedelta(days=d, hours=s+1), end=base_date + timedelta(days=d, hours=e))
+                for d, s, e in interviewer_slots
             ]
         ),
         "int_003": Interviewer(
@@ -44,9 +50,8 @@ def init_mock_data():
             role="VP of Engineering",
             rounds=[InterviewRound.HIRING_MANAGER],
             calendar=[
-                TimeSlot(start=base_date + timedelta(days=2, hours=1), end=base_date + timedelta(days=2, hours=4)),
-                TimeSlot(start=base_date + timedelta(days=3, hours=2), end=base_date + timedelta(days=3, hours=5)),
-                TimeSlot(start=base_date + timedelta(days=5, hours=0), end=base_date + timedelta(days=5, hours=6)),
+                TimeSlot(start=base_date + timedelta(days=d, hours=s+2), end=base_date + timedelta(days=d, hours=e-1))
+                for d, s, e in interviewer_slots
             ]
         ),
     }
