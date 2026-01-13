@@ -111,7 +111,7 @@ async def process_message_for_state(candidate: Candidate, message: str) -> str:
                 candidate.conversation_state = "awaiting_availability"
                 candidate.status = CandidateStatus.AWAITING_AVAILABILITY
                 storage.update_candidate(candidate)
-                return "We couldn't find available interview slots for those times. Our interviewers are available on weekdays (Monday-Friday). Could you share some weekday availability instead?"
+                return "We need a bit more flexibility to fit all your interview rounds. Could you share some additional time windows? Ideally 3-4 hour blocks on weekdays between 9 AM and 5 PM work best."
         else:
             candidate.conversation_state = "awaiting_availability"
             storage.update_candidate(candidate)

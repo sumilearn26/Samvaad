@@ -50,7 +50,7 @@ def init_mock_data():
             role="VP of Engineering",
             rounds=[InterviewRound.HIRING_MANAGER],
             calendar=[
-                TimeSlot(start=base_date + timedelta(days=d, hours=s+2), end=base_date + timedelta(days=d, hours=e-1))
+                TimeSlot(start=base_date + timedelta(days=d, hours=s), end=base_date + timedelta(days=d, hours=e))
                 for d, s, e in interviewer_slots
             ]
         ),
