@@ -4,7 +4,8 @@ from typing import Optional
 from server import storage, ai_service, scheduler
 from server.models import Candidate, CandidateStatus, TimeSlot
 
-TWILIO_CONFIGURED = bool(os.environ.get("TWILIO_ACCOUNT_SID"))
+def is_twilio_configured():
+    return bool(os.environ.get("TWILIO_ACCOUNT_SID") and os.environ.get("TWILIO_AUTH_TOKEN"))
 
 async def send_whatsapp_message(to: str, message: str) -> dict:
     storage.add_message(
@@ -13,7 +14,7 @@ async def send_whatsapp_message(to: str, message: str) -> dict:
         content=message
     )
     
-    if TWILIO_CONFIGURED:
+    if is_twilio_configured():
         try:
             from twilio.rest import Client
             client = Client(
@@ -21,10 +22,14 @@ async def send_whatsapp_message(to: str, message: str) -> dict:
                 os.environ.get("TWILIO_AUTH_TOKEN")
             )
             
+            twilio_number = os.environ.get('TWILIO_PHONE_NUMBER', '')
+            from_number = twilio_number if twilio_number.startswith('whatsapp:') else f"whatsapp:{twilio_number}"
+            to_number = to if to.startswith('whatsapp:') else f"whatsapp:{to}"
+            
             msg = client.messages.create(
                 body=message,
-                from_=f"whatsapp:{os.environ.get('TWILIO_PHONE_NUMBER')}",
-                to=f"whatsapp:{to}"
+                from_=from_number,
+                to=to_number
             )
             return {"status": "sent", "sid": msg.sid}
         except Exception as e:
