@@ -148,6 +148,7 @@ async def get_scheduled_interviews():
 
 @app.post("/api/webhook/whatsapp")
 async def whatsapp_webhook(request: Request):
+    from fastapi.responses import Response
     try:
         form_data = await request.form()
         from_number_raw = form_data.get("From", "")
@@ -155,14 +156,17 @@ async def whatsapp_webhook(request: Request):
         from_number = str(from_number_raw).replace("whatsapp:", "") if from_number_raw else ""
         message_body = str(message_body_raw) if message_body_raw else ""
         
-        if from_number and message_body:
-            response = await whatsapp.handle_incoming_message(from_number, message_body)
-            return {"status": "processed", "response": response}
+        print(f"Webhook received: From={from_number}, Body={message_body}")
         
-        return {"status": "no_action"}
+        if from_number and message_body:
+            response_text = await whatsapp.handle_incoming_message(from_number, message_body)
+            twiml = f'<?xml version="1.0" encoding="UTF-8"?><Response></Response>'
+            return Response(content=twiml, media_type="application/xml")
+        
+        return Response(content='<?xml version="1.0" encoding="UTF-8"?><Response></Response>', media_type="application/xml")
     except Exception as e:
         print(f"Webhook error: {e}")
-        return {"status": "error", "message": str(e)}
+        return Response(content='<?xml version="1.0" encoding="UTF-8"?><Response></Response>', media_type="application/xml")
 
 @app.get("/api/webhook/whatsapp")
 async def whatsapp_webhook_verify(request: Request):
