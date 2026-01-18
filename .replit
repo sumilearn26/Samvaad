@@ -62,4 +62,4 @@ externalPort = 8000
 [deployment]
 deploymentTarget = "autoscale"
 run = ["bash", "-c", "cd /home/runner/workspace && python -m uvicorn server.main:app --host 0.0.0.0 --port 5000"]
-build = ["bash", "-c", "cd /home/runner/workspace/client && npm run build"]
+build = ["npm", "run", "build"]
