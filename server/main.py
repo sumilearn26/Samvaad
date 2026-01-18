@@ -1,9 +1,11 @@
 from fastapi import FastAPI, HTTPException, Request, Form
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 from typing import Optional, List
 from datetime import datetime
+import os
 
 from server import storage, whatsapp, scheduler, ai_service
 from server.models import Candidate, CandidateStatus, InterviewRound, TimeSlot
@@ -171,6 +173,20 @@ async def whatsapp_webhook(request: Request):
 @app.get("/api/webhook/whatsapp")
 async def whatsapp_webhook_verify(request: Request):
     return {"status": "webhook_active"}
+
+# Serve static files in production
+static_dir = os.path.join(os.path.dirname(__file__), "..", "client", "dist")
+if os.path.exists(static_dir):
+    from fastapi.responses import FileResponse
+    
+    @app.get("/{full_path:path}")
+    async def serve_spa(full_path: str):
+        file_path = os.path.join(static_dir, full_path)
+        if os.path.isfile(file_path):
+            return FileResponse(file_path)
+        return FileResponse(os.path.join(static_dir, "index.html"))
+    
+    app.mount("/assets", StaticFiles(directory=os.path.join(static_dir, "assets")), name="assets")
 
 if __name__ == "__main__":
     import uvicorn
