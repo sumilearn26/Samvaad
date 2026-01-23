@@ -74,3 +74,18 @@ The application runs two services:
 - `TWILIO_PHONE_NUMBER` - Twilio WhatsApp number (optional)
 
 Note: WhatsApp messaging works in simulation mode if Twilio credentials are not configured.
+
+## Azure Deployment
+
+Due to Replit's organization restrictions blocking external webhooks, the app can be deployed to Azure:
+
+### Azure App Service (Recommended - Full App)
+See `azure_app_service/README.md` for complete deployment instructions.
+- Hosts the entire app (frontend + backend + webhook)
+- Single deployment, simple setup
+- Cost: ~$13/month on B1 tier
+
+### Azure Functions (Webhook Only)
+See `azure_functions/README.md` for webhook-only deployment.
+- Only handles incoming WhatsApp messages
+- Requires separate frontend/API hosting
