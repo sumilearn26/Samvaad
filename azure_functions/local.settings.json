@@ -1,0 +1,11 @@
+{
+  "IsEncrypted": false,
+  "Values": {
+    "AzureWebJobsStorage": "UseDevelopmentStorage=true",
+    "FUNCTIONS_WORKER_RUNTIME": "python",
+    "TWILIO_ACCOUNT_SID": "your_twilio_account_sid",
+    "TWILIO_AUTH_TOKEN": "your_twilio_auth_token",
+    "TWILIO_PHONE_NUMBER": "whatsapp:+14155238886",
+    "OPENAI_API_KEY": "your_openai_api_key"
+  }
+}
