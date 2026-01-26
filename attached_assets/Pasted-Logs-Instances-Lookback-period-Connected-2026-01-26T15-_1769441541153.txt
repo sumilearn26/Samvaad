@@ -1,0 +1,48 @@
+Logs
+
+
+Instances
+Lookback period
+Connected!
+2026-01-26T15:00:14.646139Z    _____
+2026-01-26T15:00:14.6461739Z   /  _  \ __________ _________   ____
+2026-01-26T15:00:14.6461781Z  /  /_\  \\___   /  |  \_  __ \_/ __ \
+2026-01-26T15:00:14.6461886Z /    |    \/    /|  |  /|  | \/\  ___/
+2026-01-26T15:00:14.6461914Z \____|__  /_____ \____/ |__|    \___  >
+2026-01-26T15:00:14.646194Z         \/      \/                  \/
+2026-01-26T15:00:14.6461966Z A P P   S E R V I C E   O N   L I N U X
+2026-01-26T15:00:14.6461991Z
+2026-01-26T15:00:14.6462019Z Documentation    : http://aka.ms/webapp-linux
+2026-01-26T15:00:14.6462047Z Python quickstart: https://aka.ms/python-qs
+2026-01-26T15:00:14.6462075Z Python version   : 3.12.12
+2026-01-26T15:00:14.6462101Z Instance Name    : ln1xsdlwk0003WY
+2026-01-26T15:00:14.6462132Z Instance Id      : 9a6c5e6703ab082cce230b935b5928e92c05d8a9b2883d2f9822fd32db6560cf
+2026-01-26T15:00:14.6462157Z
+2026-01-26T15:00:14.6462194Z Note: Any data outside '/home' is not persisted
+2026-01-26T15:00:15.0256599Z Starting OpenBSD Secure Shell server: sshd.
+2026-01-26T15:00:15.0365996Z WEBSITES_INCLUDE_CLOUD_CERTS is not set to true.
+2026-01-26T15:00:15.0625404Z Updating certificates in /etc/ssl/certs...
+2026-01-26T15:00:19.4130449Z rehash: warning: skipping duplicate certificate in azl_Sectigo_Public_Server_Authentication_Root_E46.pem
+2026-01-26T15:00:19.4289851Z rehash: warning: skipping duplicate certificate in azl_SSL.com_TLS_ECC_Root_CA_2022.pem
+2026-01-26T15:00:19.4312496Z rehash: warning: skipping duplicate certificate in azl_SSL.com_TLS_RSA_Root_CA_2022.pem
+2026-01-26T15:00:19.4367582Z rehash: warning: skipping duplicate certificate in azl_Sectigo_Public_Server_Authentication_Root_R46.pem
+2026-01-26T15:00:19.4468776Z 4 added, 0 removed; done.
+2026-01-26T15:00:19.4470128Z Running hooks in /etc/ca-certificates/update.d...
+2026-01-26T15:00:19.4495712Z done.
+2026-01-26T15:00:19.4566377Z CA certificates copied and updated successfully.
+2026-01-26T15:00:19.4953234Z Site's appCommandLine: pip install -r requirements.txt && python -m uvicorn server.main:app --host 0.0.0.0 --port 8000
+2026-01-26T15:00:19.575917Z Starting periodic command scheduler: cron.
+2026-01-26T15:00:19.5768749Z Launching oryx with: create-script -appPath /home/site/wwwroot -output /opt/startup/startup.sh -virtualEnvName antenv -defaultApp /opt/defaultsite -userStartupCommand 'pip install -r requirements.txt && python -m uvicorn server.main:app --host 0.0.0.0 --port 8000'
+2026-01-26T15:00:19.588219Z Found build manifest file at '/home/site/wwwroot/oryx-manifest.toml'. Deserializing it...
+2026-01-26T15:00:19.589864Z Build Operation ID: 8404e06008722278
+2026-01-26T15:00:19.5911105Z Oryx Version: 0.2.20251017.2, Commit: 482d4c55e818733ab33b9d2131f9dc485a21fd03, ReleaseTagName: 20251017.2
+2026-01-26T15:00:19.5914152Z Output is compressed. Extracting it...
+2026-01-26T15:00:19.5920823Z Extracting '/home/site/wwwroot/output.tar.gz' to directory '/tmp/8de5cd8718df1eb'...
+2026-01-26T15:00:19.986278Z App path is set to '/tmp/8de5cd8718df1eb'
+2026-01-26T15:00:20.1374042Z Writing output script to '/opt/startup/startup.sh'
+2026-01-26T15:00:20.2147573Z Using packages from virtual environment antenv located at /tmp/8de5cd8718df1eb/antenv.
+2026-01-26T15:00:20.2148342Z Updated PYTHONPATH to '/opt/startup/app_logs:/tmp/8de5cd8718df1eb/antenv/lib/python3.12/site-packages'
+2026-01-26T15:00:22.0431009Z
+2026-01-26T15:00:22.0431333Z [notice] A new release of pip is available: 25.0.1 -> 25.3
+2026-01-26T15:00:22.0431396Z [notice] To update, run: pip install --upgrade pip
+2026-01-26T15:00:22.0446007Z ERROR: Could not open requirements file: [Errno 2] No such file or directory: 'requirements.txt'
