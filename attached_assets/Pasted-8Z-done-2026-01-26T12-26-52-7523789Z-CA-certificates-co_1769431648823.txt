@@ -1,0 +1,29 @@
+8Z done.
+2026-01-26T12:26:52.7523789Z CA certificates copied and updated successfully.
+2026-01-26T12:26:52.7969706Z Site's appCommandLine: gunicorn -w 4 -k uvicorn.workers.UvicornWorker server.main:app --bind 0.0.0.0:8000
+2026-01-26T12:26:52.9031798Z Starting periodic command scheduler: cron.
+2026-01-26T12:26:52.9041889Z Launching oryx with: create-script -appPath /home/site/wwwroot -output /opt/startup/startup.sh -virtualEnvName antenv -defaultApp /opt/defaultsite -userStartupCommand 'gunicorn -w 4 -k uvicorn.workers.UvicornWorker server.main:app --bind 0.0.0.0:8000'
+2026-01-26T12:26:52.9127471Z Could not find build manifest file at '/home/site/wwwroot/oryx-manifest.toml'
+2026-01-26T12:26:52.91346Z Could not find operation ID in manifest. Generating an operation id...
+2026-01-26T12:26:52.9142142Z Build Operation ID: e493b420-99cb-40b2-a52f-6d6d78cc8048
+2026-01-26T12:26:53.0841851Z Oryx Version: 0.2.20251017.2, Commit: 482d4c55e818733ab33b9d2131f9dc485a21fd03, ReleaseTagName: 20251017.2
+2026-01-26T12:26:53.1067595Z Writing output script to '/opt/startup/startup.sh'
+2026-01-26T12:26:53.1692703Z WARNING: Could not find virtual environment directory /home/site/wwwroot/antenv.
+2026-01-26T12:26:53.1693626Z WARNING: Could not find package directory /home/site/wwwroot/__oryx_packages__.
+2026-01-26T12:26:53.3706401Z
+2026-01-26T12:26:53.3706815Z Error: class uri 'uvicorn.workers.UvicornWorker' invalid or not found:
+2026-01-26T12:26:53.3706845Z
+2026-01-26T12:26:53.3706871Z [Traceback (most recent call last):
+2026-01-26T12:26:53.3706901Z   File "/opt/python/3.12.12/lib/python3.12/site-packages/gunicorn/util.py", line 110, in load_class
+2026-01-26T12:26:53.370693Z     mod = importlib.import_module('.'.join(components))
+2026-01-26T12:26:53.3706953Z           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-01-26T12:26:53.3706987Z   File "/opt/python/3.12.12/lib/python3.12/importlib/__init__.py", line 90, in import_module
+2026-01-26T12:26:53.3707011Z     return _bootstrap._gcd_import(name[level:], package, level)
+2026-01-26T12:26:53.3707034Z            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-01-26T12:26:53.3707058Z   File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+2026-01-26T12:26:53.37071Z   File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+2026-01-26T12:26:53.3707126Z   File "<frozen importlib._bootstrap>", line 1310, in _find_and_load_unlocked
+2026-01-26T12:26:53.3707151Z   File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+2026-01-26T12:26:53.3707175Z   File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+2026-01-26T12:26:53.3707199Z   File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+2026-01-26T12:26:53.3707223Z   File "<frozen importlib._bootstrap>", line 1324, in _
