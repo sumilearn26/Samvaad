@@ -1,0 +1,49 @@
+Z   File "/tmp/8de5cf4e6f365dc/antenv/lib/python3.12/site-packages/click/core.py", line 1269, in invoke
+2026-01-26T16:41:19.590589Z     return ctx.invoke(self.callback, **ctx.params)
+2026-01-26T16:41:19.590592Z            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-01-26T16:41:19.5905954Z   File "/tmp/8de5cf4e6f365dc/antenv/lib/python3.12/site-packages/click/core.py", line 824, in invoke
+2026-01-26T16:41:19.5905985Z     return callback(*args, **kwargs)
+2026-01-26T16:41:19.5906016Z            ^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-01-26T16:41:19.5906047Z   File "/tmp/8de5cf4e6f365dc/antenv/lib/python3.12/site-packages/uvicorn/main.py", line 418, in main
+2026-01-26T16:41:19.5906074Z     run(
+2026-01-26T16:41:19.5906106Z   File "/tmp/8de5cf4e6f365dc/antenv/lib/python3.12/site-packages/uvicorn/main.py", line 587, in run
+2026-01-26T16:41:19.5906133Z     server.run()
+2026-01-26T16:41:19.5906175Z   File "/tmp/8de5cf4e6f365dc/antenv/lib/python3.12/site-packages/uvicorn/server.py", line 62, in run
+2026-01-26T16:41:19.5906203Z     return asyncio.run(self.serve(sockets=sockets))
+2026-01-26T16:41:19.5906231Z            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-01-26T16:41:19.5906261Z   File "/opt/python/3.12.12/lib/python3.12/asyncio/runners.py", line 195, in run
+2026-01-26T16:41:19.5912181Z     return runner.run(main)
+2026-01-26T16:41:19.591225Z            ^^^^^^^^^^^^^^^^
+2026-01-26T16:41:19.5912286Z   File "/opt/python/3.12.12/lib/python3.12/asyncio/runners.py", line 118, in run
+2026-01-26T16:41:19.5912317Z     return self._loop.run_until_complete(task)
+2026-01-26T16:41:19.5912345Z            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-01-26T16:41:19.5912372Z   File "uvloop/loop.pyx", line 1518, in uvloop.loop.Loop.run_until_complete
+2026-01-26T16:41:19.5912423Z   File "/tmp/8de5cf4e6f365dc/antenv/lib/python3.12/site-packages/uvicorn/server.py", line 69, in serve
+2026-01-26T16:41:19.5912452Z     config.load()
+2026-01-26T16:41:19.5912482Z   File "/tmp/8de5cf4e6f365dc/antenv/lib/python3.12/site-packages/uvicorn/config.py", line 458, in load
+2026-01-26T16:41:19.5912537Z     self.loaded_app = import_from_string(self.app)
+2026-01-26T16:41:19.5912652Z                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-01-26T16:41:19.5912688Z   File "/tmp/8de5cf4e6f365dc/antenv/lib/python3.12/site-packages/uvicorn/importer.py", line 21, in import_from_string
+2026-01-26T16:41:19.5920789Z     module = importlib.import_module(module_str)
+2026-01-26T16:41:19.5920856Z              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-01-26T16:41:19.5920909Z   File "/opt/python/3.12.12/lib/python3.12/importlib/__init__.py", line 90, in import_module
+2026-01-26T16:41:19.592094Z     return _bootstrap._gcd_import(name[level:], package, level)
+2026-01-26T16:41:19.5920969Z            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-01-26T16:41:19.5920999Z   File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+2026-01-26T16:41:19.5921027Z   File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+2026-01-26T16:41:19.5921056Z   File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
+2026-01-26T16:41:19.5921085Z   File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
+2026-01-26T16:41:19.5921114Z   File "<frozen importlib._bootstrap_external>", line 999, in exec_module
+2026-01-26T16:41:19.5921143Z   File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+2026-01-26T16:41:19.5921171Z   File "/tmp/8de5cf4e6f365dc/server/main.py", line 10, in <module>
+2026-01-26T16:41:19.59212Z     from server import storage, whatsapp, scheduler, ai_service
+2026-01-26T16:41:19.5921241Z   File "/tmp/8de5cf4e6f365dc/server/whatsapp.py", line 4, in <module>
+2026-01-26T16:41:19.5921271Z     from server import storage, ai_service, scheduler
+2026-01-26T16:41:19.5921299Z   File "/tmp/8de5cf4e6f365dc/server/ai_service.py", line 13, in <module>
+2026-01-26T16:41:19.5921328Z     client = OpenAI(
+2026-01-26T16:41:19.5921356Z              ^^^^^^^
+2026-01-26T16:41:19.5921386Z   File "/tmp/8de5cf4e6f365dc/antenv/lib/python3.12/site-packages/openai/_client.py", line 112, in __init__
+2026-01-26T16:41:19.5921413Z     super().__init__(
+2026-01-26T16:41:19.5921444Z   File "/tmp/8de5cf4e6f365dc/antenv/lib/python3.12/site-packages/openai/_base_client.py", line 793, in __init__
+2026-01-26T16:41:19.5923088Z     self._client = http_client or SyncHttpxClientWrapper(
+2026-01-26T16:41:19.5923148Z                                   ^^^^^^^^^^^^^^^^^^^^^^^
