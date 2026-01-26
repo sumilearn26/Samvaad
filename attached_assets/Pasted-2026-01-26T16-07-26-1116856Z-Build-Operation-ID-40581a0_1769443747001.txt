@@ -1,0 +1,69 @@
+2026-01-26T16:07:26.1116856Z Build Operation ID: 40581a0a0b66ec28
+2026-01-26T16:07:26.1129636Z Output is compressed. Extracting it...
+2026-01-26T16:07:26.1130549Z Oryx Version: 0.2.20251017.2, Commit: 482d4c55e818733ab33b9d2131f9dc485a21fd03, ReleaseTagName: 20251017.2
+2026-01-26T16:07:26.1137796Z Extracting '/home/site/wwwroot/output.tar.gz' to directory '/tmp/8de5cf4e6f365dc'...
+2026-01-26T16:07:28.095003Z App path is set to '/tmp/8de5cf4e6f365dc'
+2026-01-26T16:07:28.2908501Z Writing output script to '/opt/startup/startup.sh'
+2026-01-26T16:07:28.3792872Z Using packages from virtual environment antenv located at /tmp/8de5cf4e6f365dc/antenv.
+2026-01-26T16:07:28.3799589Z Updated PYTHONPATH to '/opt/startup/app_logs:/tmp/8de5cf4e6f365dc/antenv/lib/python3.12/site-packages'
+2026-01-26T16:07:30.1825594Z Traceback (most recent call last):
+2026-01-26T16:07:30.1826109Z   File "<frozen runpy>", line 198, in _run_module_as_main
+2026-01-26T16:07:30.1826146Z   File "<frozen runpy>", line 88, in _run_code
+2026-01-26T16:07:30.1826179Z   File "/tmp/8de5cf4e6f365dc/antenv/lib/python3.12/site-packages/uvicorn/__main__.py", line 4, in <module>
+2026-01-26T16:07:30.1826206Z     uvicorn.main()
+2026-01-26T16:07:30.1826237Z   File "/tmp/8de5cf4e6f365dc/antenv/lib/python3.12/site-packages/click/core.py", line 1485, in __call__
+2026-01-26T16:07:30.1830021Z     return self.main(*args, **kwargs)
+2026-01-26T16:07:30.1830097Z            ^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-01-26T16:07:30.1830131Z   File "/tmp/8de5cf4e6f365dc/antenv/lib/python3.12/site-packages/click/core.py", line 1406, in main
+2026-01-26T16:07:30.1836006Z     rv = self.invoke(ctx)
+2026-01-26T16:07:30.183609Z          ^^^^^^^^^^^^^^^^
+2026-01-26T16:07:30.1836126Z   File "/tmp/8de5cf4e6f365dc/antenv/lib/python3.12/site-packages/click/core.py", line 1269, in invoke
+2026-01-26T16:07:30.1859064Z     return ctx.invoke(self.callback, **ctx.params)
+2026-01-26T16:07:30.1859224Z            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-01-26T16:07:30.1859264Z   File "/tmp/8de5cf4e6f365dc/antenv/lib/python3.12/site-packages/click/core.py", line 824, in invoke
+2026-01-26T16:07:30.1859294Z     return callback(*args, **kwargs)
+2026-01-26T16:07:30.1859322Z            ^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-01-26T16:07:30.1859354Z   File "/tmp/8de5cf4e6f365dc/antenv/lib/python3.12/site-packages/uvicorn/main.py", line 418, in main
+2026-01-26T16:07:30.1859381Z     run(
+2026-01-26T16:07:30.1862865Z   File "/tmp/8de5cf4e6f365dc/antenv/lib/python3.12/site-packages/uvicorn/main.py", line 587, in run
+2026-01-26T16:07:30.1862903Z     server.run()
+2026-01-26T16:07:30.1862941Z   File "/tmp/8de5cf4e6f365dc/antenv/lib/python3.12/site-packages/uvicorn/server.py", line 62, in run
+2026-01-26T16:07:30.186297Z     return asyncio.run(self.serve(sockets=sockets))
+2026-01-26T16:07:30.1863001Z            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-01-26T16:07:30.186303Z   File "/opt/python/3.12.12/lib/python3.12/asyncio/runners.py", line 195, in run
+2026-01-26T16:07:30.1863057Z     return runner.run(main)
+2026-01-26T16:07:30.1863082Z            ^^^^^^^^^^^^^^^^
+2026-01-26T16:07:30.1863112Z   File "/opt/python/3.12.12/lib/python3.12/asyncio/runners.py", line 118, in run
+2026-01-26T16:07:30.1863141Z     return self._loop.run_until_complete(task)
+2026-01-26T16:07:30.186317Z            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-01-26T16:07:30.1863285Z   File "uvloop/loop.pyx", line 1518, in uvloop.loop.Loop.run_until_complete
+2026-01-26T16:07:30.1863324Z   File "/tmp/8de5cf4e6f365dc/antenv/lib/python3.12/site-packages/uvicorn/server.py", line 69, in serve
+2026-01-26T16:07:30.1863354Z     config.load()
+2026-01-26T16:07:30.1863384Z   File "/tmp/8de5cf4e6f365dc/antenv/lib/python3.12/site-packages/uvicorn/config.py", line 458, in load
+2026-01-26T16:07:30.1863413Z     self.loaded_app = import_from_string(self.app)
+2026-01-26T16:07:30.1863441Z                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-01-26T16:07:30.1863472Z   File "/tmp/8de5cf4e6f365dc/antenv/lib/python3.12/site-packages/uvicorn/importer.py", line 21, in import_from_string
+2026-01-26T16:07:30.1863499Z     module = importlib.import_module(module_str)
+2026-01-26T16:07:30.1863528Z              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-01-26T16:07:30.1863561Z   File "/opt/python/3.12.12/lib/python3.12/importlib/__init__.py", line 90, in import_module
+2026-01-26T16:07:30.1863698Z     return _bootstrap._gcd_import(name[level:], package, level)
+2026-01-26T16:07:30.1863733Z            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-01-26T16:07:30.1863764Z   File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+2026-01-26T16:07:30.1863796Z   File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+2026-01-26T16:07:30.1863825Z   File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
+2026-01-26T16:07:30.1863853Z   File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
+2026-01-26T16:07:30.186388Z   File "<frozen importlib._bootstrap_external>", line 999, in exec_module
+2026-01-26T16:07:30.1864108Z   File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+2026-01-26T16:07:30.1864136Z   File "/tmp/8de5cf4e6f365dc/server/main.py", line 10, in <module>
+2026-01-26T16:07:30.1868298Z     from server import storage, whatsapp, scheduler, ai_service
+2026-01-26T16:07:30.1868379Z   File "/tmp/8de5cf4e6f365dc/server/whatsapp.py", line 4, in <module>
+2026-01-26T16:07:30.186841Z     from server import storage, ai_service, scheduler
+2026-01-26T16:07:30.1868441Z   File "/tmp/8de5cf4e6f365dc/server/ai_service.py", line 13, in <module>
+2026-01-26T16:07:30.1868468Z     client = OpenAI(
+2026-01-26T16:07:30.1868495Z              ^^^^^^^
+2026-01-26T16:07:30.1868527Z   File "/tmp/8de5cf4e6f365dc/antenv/lib/python3.12/site-packages/openai/_client.py", line 112, in __init__
+2026-01-26T16:07:30.1875056Z     super().__init__(
+2026-01-26T16:07:30.1875134Z   File "/tmp/8de5cf4e6f365dc/antenv/lib/python3.12/site-packages/openai/_base_client.py", line 793, in __init__
+2026-01-26T16:07:30.1880658Z     self._client = http_client or SyncHttpxClientWrapper(
+2026-01-26T16:07:30.1880734Z                                   ^^^^^^^^^^^^^^^^^^^^^^^
+2026-01-26T16:07:30.1880788Z TypeError: Client.__init__() got an unexpected keyword argument 'proxies'
