@@ -1,0 +1,23 @@
+26T15:41:21.1354742Z WEBSITES_INCLUDE_CLOUD_CERTS is not set to true.
+2026-01-26T15:41:21.1510527Z Updating certificates in /etc/ssl/certs...
+2026-01-26T15:41:26.209982Z rehash: warning: skipping duplicate certificate in azl_Sectigo_Public_Server_Authentication_Root_E46.pem
+2026-01-26T15:41:26.2381634Z rehash: warning: skipping duplicate certificate in azl_SSL.com_TLS_ECC_Root_CA_2022.pem
+2026-01-26T15:41:26.2406812Z rehash: warning: skipping duplicate certificate in azl_SSL.com_TLS_RSA_Root_CA_2022.pem
+2026-01-26T15:41:26.2464356Z rehash: warning: skipping duplicate certificate in azl_Sectigo_Public_Server_Authentication_Root_R46.pem
+2026-01-26T15:41:26.2598062Z 4 added, 0 removed; done.
+2026-01-26T15:41:26.2609946Z Running hooks in /etc/ca-certificates/update.d...
+2026-01-26T15:41:26.2660362Z done.
+2026-01-26T15:41:26.2741187Z CA certificates copied and updated successfully.
+2026-01-26T15:41:26.32735Z Site's appCommandLine: python -m uvicorn server.main:app --host 0.0.0.0 --port 8000
+2026-01-26T15:41:26.4193478Z Starting periodic command scheduler: cron.
+2026-01-26T15:41:26.4209125Z Launching oryx with: create-script -appPath /home/site/wwwroot -output /opt/startup/startup.sh -virtualEnvName antenv -defaultApp /opt/defaultsite -userStartupCommand 'python -m uvicorn server.main:app --host 0.0.0.0 --port 8000'
+2026-01-26T15:41:26.4372852Z Found build manifest file at '/home/site/wwwroot/oryx-manifest.toml'. Deserializing it...
+2026-01-26T15:41:26.4393349Z Build Operation ID: e5b5307ca619a2af
+2026-01-26T15:41:26.4403671Z Oryx Version: 0.2.20251017.2, Commit: 482d4c55e818733ab33b9d2131f9dc485a21fd03, ReleaseTagName: 20251017.2
+2026-01-26T15:41:26.4408692Z Output is compressed. Extracting it...
+2026-01-26T15:41:26.4418695Z Extracting '/home/site/wwwroot/output.tar.gz' to directory '/tmp/8de5cf137407840'...
+2026-01-26T15:41:26.8241131Z App path is set to '/tmp/8de5cf137407840'
+2026-01-26T15:41:27.0009614Z Writing output script to '/opt/startup/startup.sh'
+2026-01-26T15:41:27.078266Z Using packages from virtual environment antenv located at /tmp/8de5cf137407840/antenv.
+2026-01-26T15:41:27.079041Z Updated PYTHONPATH to '/opt/startup/app_logs:/tmp/8de5cf137407840/antenv/lib/python3.12/site-packages'
+2026-01-26T15:41:27.1431596Z /tmp/8de5cf137407840/antenv/bin/python: No module named uvicorn
