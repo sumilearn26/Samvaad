@@ -175,9 +175,23 @@ async def whatsapp_webhook_verify(request: Request):
     return {"status": "webhook_active"}
 
 # Serve static files in production
-static_dir = os.path.join(os.path.dirname(__file__), "..", "client", "dist")
-if os.path.exists(static_dir):
+# Check multiple possible locations for static files
+static_dir = None
+possible_paths = [
+    os.path.join(os.path.dirname(__file__), "static"),  # server/static (Azure)
+    os.path.join(os.path.dirname(__file__), "..", "client", "dist"),  # ../client/dist (local)
+]
+for path in possible_paths:
+    if os.path.exists(path) and os.path.isdir(path):
+        static_dir = path
+        break
+
+if static_dir:
     from fastapi.responses import FileResponse
+    
+    assets_dir = os.path.join(static_dir, "assets")
+    if os.path.exists(assets_dir):
+        app.mount("/assets", StaticFiles(directory=assets_dir), name="assets")
     
     @app.get("/{full_path:path}")
     async def serve_spa(full_path: str):
@@ -185,8 +199,6 @@ if os.path.exists(static_dir):
         if os.path.isfile(file_path):
             return FileResponse(file_path)
         return FileResponse(os.path.join(static_dir, "index.html"))
-    
-    app.mount("/assets", StaticFiles(directory=os.path.join(static_dir, "assets")), name="assets")
 
 if __name__ == "__main__":
     import uvicorn
